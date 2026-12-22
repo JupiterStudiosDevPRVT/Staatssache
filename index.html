@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>STAATSSACHE – Republik Novara</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="app" class="app-shell">
+        <!-- Hauptmenü -->
+        <section id="screen-menu" class="screen active">
+            <div class="menu-card board-surface">
+                <div class="brand-emblem">⚖️</div>
+                <h1 class="brand-title">STAATSSACHE</h1>
+                <p class="brand-subtitle">Republik Novara · Politisches Brettspiel für 2–6 Personen</p>
+
+                <div class="menu-actions">
+                    <button id="btn-continue-game" class="btn btn-gold btn-lg hidden">
+                        ▶ Spiel fortsetzen
+                    </button>
+                    <button id="btn-new-game" class="btn btn-primary btn-lg">
+                        🎲 Neues Spiel starten
+                    </button>
+                    <button id="btn-rules" class="btn btn-secondary">
+                        📜 Spielregeln
+                    </button>
+                    <button id="btn-settings" class="btn btn-secondary">
+                        ⚙️ Einstellungen
+                    </button>
+                    <button id="btn-about" class="btn btn-ghost">
+                        ℹ️ Über das Spiel
+                    </button>
+                </div>
+
+                <div id="save-preview" class="save-preview hidden"></div>
+            </div>
+        </section>
+
+        <!-- Spielaufbau -->
+        <section id="screen-setup" class="screen">
+            <div class="panel-container board-surface">
+                <header class="panel-header">
+                    <button class="btn-icon" data-nav="menu" aria-label="Zurück">←</button>
+                    <h2>Partie einrichten</h2>
+                    <span></span>
+                </header>
+
+                <div class="setup-body">
+                    <div class="setup-block">
+                        <label class="field-label">Spielmodus & Rundenzahl</label>
+                        <div class="segmented-control" id="mode-selector">
+                            <button type="button" class="seg-btn" data-rounds="4">Kurzpartie (4)</button>
+                            <button type="button" class="seg-btn active" data-rounds="6">Standard (6)</button>
+                            <button type="button" class="seg-btn" data-rounds="8">Langpartie (8)</button>
+                        </div>
+                        <label class="toggle-row">
+                            <input type="checkbox" id="setup-family-mode" />
+                            <span>Familienmodus (ohne Folgekosten &amp; Krisenverschärfung)</span>
+                        </label>
+                    </div>
+
+                    <div class="setup-block">
+                        <div class="row-between">
+                            <label class="field-label">Spieleranzahl: <strong id="player-count-label">4</strong></label>
+                            <button type="button" id="btn-randomize-parties" class="btn btn-sm btn-ghost">🎲 Parteien mischen</button>
+                        </div>
+                        <div class="segmented-control" id="player-count-selector">
+                            <button type="button" class="seg-btn" data-count="2">2</button>
+                            <button type="button" class="seg-btn" data-count="3">3</button>
+                            <button type="button" class="seg-btn active" data-count="4">4</button>
+                            <button type="button" class="seg-btn" data-count="5">5</button>
+                            <button type="button" class="seg-btn" data-count="6">6</button>
+                        </div>
+                    </div>
+
+                    <div id="players-setup-list" class="players-setup-list"></div>
+                </div>
+
+                <footer class="panel-footer">
+                    <button id="btn-start-match" class="btn btn-gold btn-lg full-width">
+                        🏛️ Republik gründen &amp; starten
+                    </button>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Aktives Spielbrett -->
+        <section id="screen-game" class="screen">
+            <!-- Obere Statusleiste -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button id="btn-game-menu" class="btn-icon" title="Menü">☰</button>
+                    <div class="round-badge">
+                        <span id="hud-round">Runde 1/6</span>
+                        <span id="hud-phase" class="phase-pill">1. Ereignis</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="budget-pill" title="Staatshaushalt">
+                        <span>💰</span>
+                        <strong id="hud-budget">5</strong>
+                        <small>/8 HP</small>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Aktiver Spieler / Phasen-Banner -->
+            <div id="active-player-banner" class="active-banner"></div>
+
+            <!-- Staatswerte-Leiste -->
+            <div id="stats-strip" class="stats-strip"></div>
+
+            <!-- Haupt-Tab-Bereich -->
+            <main id="game-main" class="game-main">
+                <!-- Tab: Spielbrett -->
+                <div id="tab-board" class="tab-view active">
+                    <div id="phase-action-card" class="phase-card"></div>
+
+                    <div class="board-map-wrapper board-surface">
+                        <div class="map-header">
+                            <h3>🗺️ Karte der Republik Novara</h3>
+                            <span class="map-hint">Region antippen für Details &amp; Aktionen</span>
+                        </div>
+                        <div id="novara-map" class="novara-map"></div>
+                    </div>
+                </div>
+
+                <!-- Tab: Gesetze -->
+                <div id="tab-laws" class="tab-view">
+                    <div id="laws-container" class="laws-container"></div>
+                </div>
+
+                <!-- Tab: Parlament & Koalitionen -->
+                <div id="tab-parliament" class="tab-view">
+                    <div id="parliament-container" class="parliament-container"></div>
+                </div>
+
+                <!-- Tab: Protokoll -->
+                <div id="tab-log" class="tab-view">
+                    <div class="board-surface card-pad">
+                        <h3>📜 Staatsprotokoll</h3>
+                        <ul id="game-log-list" class="log-list"></ul>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Untere Navigations- & Aktionsleiste (Daumenfreundlich) -->
+            <nav class="bottom-nav">
+                <button class="nav-tab active" data-tab="board">
+                    <span class="nav-icon">🗺️</span>
+                    <span>Brett</span>
+                </button>
+                <button class="nav-tab" data-tab="laws">
+                    <span class="nav-icon">📜</span>
+                    <span>Gesetze</span>
+                    <span id="badge-agenda" class="nav-badge hidden">0</span>
+                </button>
+                <button class="nav-tab" data-tab="parliament">
+                    <span class="nav-icon">🏛️</span>
+                    <span>Parlament</span>
+                </button>
+                <button class="nav-tab" data-tab="log">
+                    <span class="nav-icon">📖</span>
+                    <span>Chronik</span>
+                </button>
+            </nav>
+        </section>
+
+        <!-- Spielende-Bildschirm -->
+        <section id="screen-gameover" class="screen">
+            <div id="gameover-content" class="panel-container board-surface"></div>
+        </section>
+    </div>
+
+    <!-- Modal / Overlay für Details, Hot-Seat-Übergang, Verhandlungen, Regeln -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div id="modal-content" class="modal-card board-surface"></div>
+    </div>
+
+    <!-- Toast-Benachrichtigung -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
